@@ -1,0 +1,17 @@
+# Секреты: настоящие значения хранятся только в .env, который не попадает в Git
+.env
+*.env.local
+
+# Сборка
+target/
+node_modules/
+dist/
+playwright-report/
+test-results/
+
+# IDE и система
+.idea/
+*.iml
+.vscode/
+.DS_Store
+*.log
