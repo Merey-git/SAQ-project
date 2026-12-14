@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/InfectedDuck/SaqBol/85796d387b521ad03f4c3debf4a2e437f92c35b4/data/corpus/batch-negatives-01.json",
+    "sha256": "93e1fe708d9b12b0191b54bf0ebaf89d0fc18d8ca94df4d300727e1bbfcc299c"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/InfectedDuck/SaqBol/85796d387b521ad03f4c3debf4a2e437f92c35b4/data/corpus/batch-official-01.json",
+    "sha256": "04e76d3b35fd754490dde1d4ff0ec25b4fe0d42759f7cd2366e8bb8115292b5c"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/InfectedDuck/SaqBol/85796d387b521ad03f4c3debf4a2e437f92c35b4/data/corpus/batch-official-02.json",
+    "sha256": "a2611e42a340e3719062db6c54d21ca073a380626aa383453e96473bd2f3e717"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/InfectedDuck/SaqBol/85796d387b521ad03f4c3debf4a2e437f92c35b4/data/corpus/batch-press-01.json",
+    "sha256": "fac72da4d83aa7d015ec9a5c619bad2d3ce9ee04c9bc11c484e52c3da0698a69"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/InfectedDuck/SaqBol/85796d387b521ad03f4c3debf4a2e437f92c35b4/data/corpus/batch-press-02.json",
+    "sha256": "49f09b9b5c1cb12b5b9b467f396832afa3afabb436234b61f2bb3092c57c4fa9"
+  }
+]

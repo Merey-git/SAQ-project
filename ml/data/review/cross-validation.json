@@ -1,0 +1,50 @@
+{
+  "baseline": {
+    "0": {
+      "total": 93,
+      "flagged": 5,
+      "abstained": 8
+    },
+    "1": {
+      "total": 66,
+      "flagged": 18,
+      "abstained": 37
+    }
+  },
+  "balanced": {
+    "0": {
+      "total": 93,
+      "flagged": 8,
+      "abstained": 8
+    },
+    "1": {
+      "total": 66,
+      "flagged": 21,
+      "abstained": 37
+    }
+  },
+  "prefix": {
+    "0": {
+      "total": 93,
+      "flagged": 6,
+      "abstained": 2
+    },
+    "1": {
+      "total": 66,
+      "flagged": 25,
+      "abstained": 13
+    }
+  },
+  "prefixBalanced": {
+    "0": {
+      "total": 93,
+      "flagged": 9,
+      "abstained": 2
+    },
+    "1": {
+      "total": 66,
+      "flagged": 38,
+      "abstained": 13
+    }
+  }
+}
