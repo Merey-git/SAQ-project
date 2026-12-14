@@ -1,0 +1,2 @@
+# The model records the SHA-256 of the training script.
+*.py text eol=lf

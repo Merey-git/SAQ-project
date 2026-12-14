@@ -1,0 +1,15 @@
+# Public sources are downloaded locally. Do not commit raw or personal data.
+/data/real-kz/
+/data/marketplaces/
+/data/deals/
+/data/review/*
+!/data/review/test-lock.json
+!/data/review/sources.json
+!/data/review/combined-results.json
+!/data/review/cross-validation.json
+/demo-model.json
+/python-reference.json
+saq-review-*.json
+__pycache__/
+*.pyc
+.venv/

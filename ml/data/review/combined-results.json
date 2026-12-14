@@ -1,0 +1,103 @@
+{
+  "heldout": {
+    "scam": 33,
+    "dealWarningTP": 25,
+    "tp": 27,
+    "ordinary": 16,
+    "abstainedOrdinary": 4,
+    "tn": 12,
+    "abstainedScam": 6,
+    "byLanguage": {
+      "kk": {
+        "scam": 18,
+        "dealWarningTP": 14,
+        "tp": 15,
+        "ordinary": 3,
+        "abstainedOrdinary": 2,
+        "tn": 1,
+        "abstainedScam": 3
+      },
+      "ru": {
+        "scam": 15,
+        "tp": 12,
+        "dealWarningTP": 11,
+        "ordinary": 12,
+        "abstainedOrdinary": 2,
+        "tn": 10,
+        "abstainedScam": 3
+      },
+      "mixed": {
+        "ordinary": 1,
+        "tn": 1
+      }
+    }
+  },
+  "provisional": {
+    "ordinary": 15,
+    "tn": 14,
+    "dealWarningFP": 1,
+    "fp": 1,
+    "scam": 41,
+    "dealWarningTP": 26,
+    "tp": 28,
+    "fn": 10,
+    "abstainedScam": 3,
+    "byLanguage": {
+      "ru": {
+        "ordinary": 11,
+        "tn": 11,
+        "scam": 22,
+        "dealWarningTP": 11,
+        "tp": 12,
+        "fn": 8,
+        "abstainedScam": 2
+      },
+      "kk": {
+        "ordinary": 4,
+        "tn": 3,
+        "dealWarningFP": 1,
+        "fp": 1,
+        "scam": 19,
+        "dealWarningTP": 15,
+        "tp": 16,
+        "abstainedScam": 1,
+        "fn": 2
+      }
+    },
+    "bySourceSplit": {
+      "development": {
+        "ordinary": 9,
+        "tn": 8,
+        "dealWarningFP": 1,
+        "fp": 1,
+        "scam": 18,
+        "dealWarningTP": 16,
+        "tp": 17,
+        "abstainedScam": 1
+      },
+      "reserved": {
+        "ordinary": 6,
+        "tn": 6,
+        "scam": 23,
+        "dealWarningTP": 10,
+        "tp": 11,
+        "fn": 10,
+        "abstainedScam": 2
+      }
+    }
+  },
+  "authoredNeutral": {
+    "ordinary": 10,
+    "fp": 2,
+    "abstainedOrdinary": 7,
+    "tn": 1,
+    "byLanguage": {
+      "combined": {
+        "ordinary": 10,
+        "fp": 2,
+        "abstainedOrdinary": 7,
+        "tn": 1
+      }
+    }
+  }
+}
