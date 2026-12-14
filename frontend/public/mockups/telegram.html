@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telegram-бот Saq — макет</title>
+<link rel="stylesheet" href="../assets/app.css">
+<style>
+  body { background: var(--paper); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 40px 24px 56px; }
+  .intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 30px; }
+  .intro h1 { font: 600 30px/1.15 var(--display); margin: 0 0 8px; letter-spacing: -0.02em; }
+  .intro p { margin: 0; color: var(--muted); max-width: 60ch; }
+  .phones { display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; }
+  .phone-col { display: grid; gap: 14px; justify-items: center; }
+  .phone-col > p { margin: 0; color: var(--muted); font-size: 14px; text-align: center; max-width: 34ch; }
+  .phone { width: 360px; height: 740px; border-radius: 46px; background: var(--ink); padding: 12px; box-shadow: 0 30px 60px -30px rgba(19, 35, 58, .45); }
+  .screen { height: 100%; border-radius: 36px; overflow: hidden; display: flex; flex-direction: column; background: #dfe7e3; }
+  .status-bar { display: flex; justify-content: space-between; padding: 12px 24px 6px; font-size: 13px; font-weight: 600; background: #fff; }
+  .chat-head { display: flex; align-items: center; gap: 11px; padding: 8px 16px 12px; background: #fff; border-bottom: 1px solid var(--line); }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; }
+  .avatar svg { width: 24px; height: 24px; }
+  .chat-head b { display: block; font-size: 15px; }
+  .chat-head span { font-size: 12.5px; color: var(--muted); }
+  .messages { flex: 1; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; overflow: hidden;
+    background-image: radial-gradient(rgba(19, 35, 58, .05) 1px, transparent 1px); background-size: 18px 18px; }
+  .msg { max-width: 86%; padding: 9px 12px 7px; border-radius: 16px; font-size: 14px; line-height: 1.45; position: relative; }
+  .msg time { display: block; text-align: right; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .me { align-self: flex-end; background: #d4f0e5; border-bottom-right-radius: 5px; }
+  .bot { align-self: flex-start; background: #fff; border-bottom-left-radius: 5px; }
+  .link { color: #1c5fa8; word-break: break-all; }
+  .card-title { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .bigscore { font: 700 34px/1 var(--display); margin: 6px 0 8px; letter-spacing: -0.03em; }
+  .bigscore small { font-size: 14px; color: var(--muted); }
+  .msg ul { margin: 6px 0 4px; padding-left: 18px; }
+  .msg li { margin: 2px 0; }
+  .scale { display: grid; grid-template-columns: 30fr 30fr 40fr; gap: 2px; height: 6px; border-radius: 3px; overflow: hidden; position: relative; margin: 2px 0 8px; }
+  .scale span:nth-child(1) { background: var(--saq); } .scale span:nth-child(2) { background: #d8a234; } .scale span:nth-child(3) { background: var(--danger); }
+  .scale-wrap { position: relative; }
+  .scale-wrap i { position: absolute; top: -4px; width: 3px; height: 14px; border-radius: 2px; background: var(--ink); transform: translateX(-50%); }
+  .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-self: stretch; max-width: 86%; }
+  .buttons span { background: rgba(255, 255, 255, .78); border-radius: 10px; padding: 8px; text-align: center; font-size: 13px; font-weight: 500; color: #1c5fa8; }
+  .composer { display: flex; align-items: center; gap: 10px; padding: 10px 12px 18px; background: #fff; border-top: 1px solid var(--line); }
+  .composer div { flex: 1; background: var(--paper); border-radius: 18px; padding: 9px 14px; color: var(--muted); font-size: 14px; }
+  .composer svg { width: 24px; height: 24px; color: var(--saq); }
+  .menu { display: grid; gap: 6px; }
+  .menu span { display: block; background: #fff; border-radius: 10px; padding: 8px 10px; font-size: 13.5px; }
+  .back { text-decoration: none; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="logo" viewBox="0 0 40 40"><path d="M20 3 6 8.5v10.3C6 28 12 34.6 20 37c8-2.4 14-9 14-18.2V8.5Z" fill="#fff"/><path d="m13.5 20 4.5 4.5 8.5-9" fill="none" stroke="#0f7a64" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-6.5 18-4.5-7-7-4.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<div class="wrap">
+  <div class="intro">
+    <div>
+      <h1>Telegram-бот Saq</h1>
+      <p>Самый быстрый способ проверки: человек пересылает боту ссылку или текст объявления и через пару секунд получает оценку риска. Бот работает поверх того же API, что и сайт.</p>
+    </div>
+    <a class="back" href="/">К веб-версии</a>
+  </div>
+
+  <div class="phones">
+    <div class="phone-col">
+      <div class="phone"><div class="screen">
+        <div class="status-bar"><span>9:41</span><span>LTE 87%</span></div>
+        <div class="chat-head"><div class="avatar"><svg><use href="#logo"/></svg></div><div><b>Saq — проверка объявлений</b><span>бот</span></div></div>
+        <div class="messages">
+          <div class="msg me">Проверь, пожалуйста: сдают однушку у Есентай за 120 тысяч<br><span class="link">https://example-board.kz/ad/48213</span><time>21:14</time></div>
+          <div class="msg bot">
+            <div class="card-title"><span class="dot" style="background:var(--danger)"></span>Высокий риск мошенничества</div>
+            <div class="bigscore" style="color:var(--danger)">89<small> / 100</small></div>
+            <div class="scale-wrap"><div class="scale"><span></span><span></span><span></span></div><i style="left:89%"></i></div>
+            Что насторожило:
+            <ul>
+              <li>цена на 57% ниже рынка (медиана 280 000 ₸)</li>
+              <li>просят предоплату до просмотра</li>
+              <li>хозяйка «в другом городе», ключи по почте</li>
+              <li>аккаунт создан 2 дня назад</li>
+              <li>зовут в WhatsApp</li>
+            </ul>
+            <b>Не переводите деньги.</b> Встречайтесь лично и смотрите квартиру до оплаты.
+            <time>21:14</time>
+          </div>
+          <div class="buttons"><span>Все причины</span><span>Пожаловаться</span></div>
+        </div>
+        <div class="composer"><div>Вставьте ссылку или текст…</div><svg><use href="#send"/></svg></div>
+      </div></div>
+      <p>Подозрительное объявление: бот объясняет каждую причину простыми словами.</p>
+    </div>
+
+    <div class="phone-col">
+      <div class="phone"><div class="screen">
+        <div class="status-bar"><span>9:41</span><span>LTE 87%</span></div>
+        <div class="chat-head"><div class="avatar"><svg><use href="#logo"/></svg></div><div><b>Saq — проверка объявлений</b><span>бот</span></div></div>
+        <div class="messages">
+          <div class="msg me">/start<time>18:02</time></div>
+          <div class="msg bot">Сәлеметсіз бе! Я проверяю объявления на мошенничество: аренду, авто, товары и услуги.<br><br>Пришлите ссылку на объявление или вставьте его текст.<time>18:02</time></div>
+          <div class="menu"><span>Проверить объявление</span><span>Как не попасться мошенникам</span><span>Тілді ауыстыру / Сменить язык</span></div>
+          <div class="msg me">Toyota Camry 2018, один хозяин, 12 200 000 ₸, осмотр в Алматы, торг у капота<time>18:05</time></div>
+          <div class="msg bot">
+            <div class="card-title"><span class="dot" style="background:var(--saq)"></span>Низкий риск</div>
+            <div class="bigscore" style="color:var(--saq)">0<small> / 100</small></div>
+            <div class="scale-wrap"><div class="scale"><span></span><span></span><span></span></div><i style="left:1%"></i></div>
+            Цена в пределах рынка, в тексте нет типичных фраз мошенников.<br>Всё равно не переводите деньги до осмотра машины.
+            <time>18:05</time>
+          </div>
+        </div>
+        <div class="composer"><div>Вставьте ссылку или текст…</div><svg><use href="#send"/></svg></div>
+      </div></div>
+      <p>Обычное объявление и стартовое меню на двух языках.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

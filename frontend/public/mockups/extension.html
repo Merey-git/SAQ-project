@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Расширение Saq для браузера — макет</title>
+<link rel="stylesheet" href="../assets/app.css">
+<style>
+  body { background: var(--paper); }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 40px 24px 56px; }
+  .intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 28px; }
+  .intro h1 { font: 600 30px/1.15 var(--display); margin: 0 0 8px; letter-spacing: -0.02em; }
+  .intro p { margin: 0; color: var(--muted); max-width: 64ch; }
+  .back { text-decoration: none; color: var(--muted); font-size: 14px; }
+
+  .browser { position: relative; border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid var(--line); box-shadow: 0 30px 60px -36px rgba(19, 35, 58, .5); }
+  .tabs { display: flex; align-items: flex-end; gap: 6px; padding: 10px 14px 0; background: #e3e7e2; }
+  .dots { display: flex; gap: 7px; margin: 0 12px 10px 2px; }
+  .dots i { width: 12px; height: 12px; border-radius: 50%; background: #c6ccc5; }
+  .tab { background: #fff; border-radius: 10px 10px 0 0; padding: 9px 16px; font-size: 13px; min-width: 240px; }
+  .toolbar-b { display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-bottom: 1px solid var(--line); }
+  .address { flex: 1; background: var(--paper); border-radius: 999px; padding: 7px 16px; font-size: 13.5px; color: var(--muted); }
+  .ext-icon { position: relative; width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--danger-soft); }
+  .ext-icon svg { width: 20px; height: 20px; }
+  .ext-icon b { position: absolute; right: -6px; bottom: -4px; background: var(--danger); color: #fff; font-size: 10px; font-weight: 700; border-radius: 6px; padding: 1px 4px; }
+
+  .banner { display: flex; align-items: center; gap: 12px; padding: 11px 24px; background: var(--danger); color: #fff; font-size: 14.5px; }
+  .banner svg { width: 20px; height: 20px; flex: none; }
+  .banner b { font-weight: 700; }
+  .banner a { margin-left: auto; color: #fff; font-weight: 600; }
+
+  /* Вымышленная доска объявлений */
+  .site { padding: 22px 410px 40px 32px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; font-family: system-ui, sans-serif; color: #2a2f33; }
+  .site-head { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px; padding-bottom: 14px; border-bottom: 1px solid #eee; }
+  .site-logo { font: 800 22px/1 system-ui, sans-serif; color: #5a6a74; }
+  .site-search { flex: 1; height: 34px; border-radius: 8px; background: #f2f3f4; }
+  .site { grid-template-columns: 1fr 1fr; }
+  .gallery { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; }
+  .photo { border-radius: 10px; background: linear-gradient(135deg, #c9d3d8, #e9ecec); min-height: 120px; position: relative; overflow: hidden; }
+  .photo.main { grid-row: span 2; min-height: 300px; }
+  .photo::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: 0; height: 46%; background: #b8c3c9; border-radius: 6px 6px 0 0; }
+  .photo.main::before { content: ""; position: absolute; left: 30%; top: 16%; width: 40%; height: 24%; background: #f6f7f7; border-radius: 4px; }
+  .ad h2 { font-size: 24px; margin: 4px 0 6px; }
+  .ad .price { font-size: 28px; font-weight: 800; margin: 4px 0 14px; }
+  .ad p { color: #545b60; margin: 0 0 12px; }
+  .seller { display: flex; gap: 12px; align-items: center; padding: 14px; border: 1px solid #eee; border-radius: 10px; }
+  .seller i { width: 40px; height: 40px; border-radius: 50%; background: #dfe4e6; }
+  .fake-btn { display: inline-block; margin-top: 14px; background: #4f6b7a; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; }
+
+  /* Окно расширения */
+  .popup { position: absolute; right: 16px; top: 150px; width: 360px; background: #fff; border-radius: 18px; border: 1px solid var(--line);
+    box-shadow: 0 24px 50px -16px rgba(19, 35, 58, .45); padding: 20px; font-family: var(--body); color: var(--text); }
+  .popup-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .popup-head svg { width: 30px; height: 30px; }
+  .popup-head b { font: 700 18px/1 var(--display); }
+  .popup-head span { margin-left: auto; font-size: 12.5px; color: var(--muted); }
+  .p-title { font-weight: 600; color: var(--danger); font-size: 15px; margin: 0; }
+  .p-score { font: 700 58px/0.95 var(--display); color: var(--danger); letter-spacing: -0.04em; margin: 4px 0 4px; }
+  .p-score small { font-size: 16px; color: var(--muted); letter-spacing: 0; }
+  .popup .ruler { margin: 4px 0 14px; }
+  .p-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 13.5px; }
+  .p-list li { display: flex; justify-content: space-between; gap: 10px; }
+  .p-list b { font-variant-numeric: tabular-nums; }
+  .p-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+  .p-actions .btn { padding: 9px; font-size: 13.5px; }
+  .p-actions .btn-primary { font-size: 13.5px; padding: 9px; }
+
+  .caption-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 26px; }
+  .caption-row div { font-size: 14px; color: var(--muted); }
+  .caption-row b { display: block; color: var(--text); font-size: 15px; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="logo" viewBox="0 0 40 40"><path d="M20 3 6 8.5v10.3C6 28 12 34.6 20 37c8-2.4 14-9 14-18.2V8.5Z" fill="#13233a"/><path d="m13.5 20 4.5 4.5 8.5-9" fill="none" stroke="#9fe3cd" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="alert" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.1" fill="currentColor"/></symbol>
+</defs></svg>
+<div class="wrap">
+  <div class="intro">
+    <div>
+      <h1>Расширение для браузера</h1>
+      <p>Расширение само проверяет объявление, которое человек открыл на сайте площадки, и предупреждает красной полосой, если риск высокий. Подробности открываются по нажатию на значок.</p>
+    </div>
+    <a class="back" href="/">К веб-версии</a>
+  </div>
+
+  <div class="browser">
+    <div class="tabs"><div class="dots"><i></i><i></i><i></i></div><div class="tab">1-комнатная у Есентай, 120 000 ₸</div></div>
+    <div class="toolbar-b">
+      <div class="address">example-board.kz/ad/48213</div>
+      <div class="ext-icon" title="Saq"><svg><use href="#logo"/></svg><b>89</b></div>
+    </div>
+    <div class="banner"><svg><use href="#alert"/></svg><span><b>Saq: высокий риск мошенничества, 89 из 100.</b> Не вносите предоплату до просмотра.</span><a href="#">Почему?</a></div>
+    <div class="site">
+      <div class="site-head"><span class="site-logo">Тақта</span><span class="site-search"></span></div>
+      <div class="gallery"><div class="photo main"></div><div class="photo"></div><div class="photo"></div></div>
+      <div class="ad">
+        <h2>Уютная 1-комнатная у Есентай</h2>
+        <div class="price">120 000 ₸ / мес.</div>
+        <p>Сдаю квартиру, сама нахожусь в другом городе, ключи отправлю после предоплаты. Пишите в WhatsApp.</p>
+        <div class="seller"><i></i><div><b>Айгерим</b><br><span style="color:#7b8287;font-size:13px">на сайте 2 дня, 6 объявлений</span></div></div>
+        <span class="fake-btn">Показать телефон</span>
+      </div>
+    </div>
+
+    <div class="popup" role="dialog" aria-label="Оценка Saq">
+      <div class="popup-head"><svg><use href="#logo"/></svg><b>saq</b><span>проверено только что</span></div>
+      <p class="p-title">Высокий риск</p>
+      <div class="p-score">89<small> / 100</small></div>
+      <div class="ruler" aria-hidden="true">
+        <div class="ruler-marker" style="left:89%"></div>
+        <div class="ruler-track"><span></span><span></span><span></span></div>
+        <div class="ruler-ticks"><span>0</span><span>30</span><span>60</span><span>100</span></div>
+      </div>
+      <ul class="p-list">
+        <li><span>Цена на 57% ниже рынка</span><b>+45</b></li>
+        <li><span>Просит предоплату</span><b>+35</b></li>
+        <li><span>Аккаунт создан 2 дня назад</span><b>+30</b></li>
+        <li><span>Хозяйка «в другом городе»</span><b>+30</b></li>
+        <li><span>Ещё 2 признака</span><b></b></li>
+      </ul>
+      <div class="p-actions"><span class="btn">Пожаловаться</span><span class="btn btn-primary">Полный отчёт</span></div>
+    </div>
+  </div>
+
+  <div class="caption-row">
+    <div><b>Значок с цифрой</b>Риск виден сразу, без открытия окна: зелёный, жёлтый или красный.</div>
+    <div><b>Полоса предупреждения</b>Появляется только при высоком риске, чтобы не мешать на обычных объявлениях.</div>
+    <div><b>Окно с причинами</b>Те же признаки, что на сайте и в боте, и ссылка на полный отчёт.</div>
+  </div>
+</div>
+</body>
+</html>
