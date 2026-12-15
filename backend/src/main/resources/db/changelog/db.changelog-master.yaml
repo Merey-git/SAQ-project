@@ -1,0 +1,9 @@
+# Главный файл миграций Liquibase. Миграции применяются автоматически при старте backend
+# и записываются в таблицу databasechangelog — повторно не выполняются.
+databaseChangeLog:
+  - include:
+      file: changes/001-schema.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/002-seed.sql
+      relativeToChangelogFile: true

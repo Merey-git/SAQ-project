@@ -1,0 +1,23 @@
+# Only the site gateway is reachable from the tunnel.
+server:
+  address: 127.0.0.1
+  forward-headers-strategy: none
+  tomcat:
+    threads:
+      max: 32
+      min-spare: 3
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  liquibase:
+    contexts: public
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    ttl-minutes: 60
+fraud:
+  hash-salt: ${FRAUD_HASH_SALT}
+  url-fetch:
+    marketplaces-only: true

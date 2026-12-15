@@ -3,7 +3,7 @@
   "version": "saq-kz-messages-v2-9ead025321c8",
   "algorithm": "TF-IDF + logistic regression",
   "datasetSha256": "9ead025321c8e6ff4fe7076b1155830448a8b2d3e9b5653f67e0d532a34327fc",
-  "trainingCodeSha256": "7f566af09ffcb532f92ee70df2f4efd798c5eeb8cd695d02fe71e05cc845c4cd",
+  "trainingCodeSha256": "2fff02e1574835ba733d3d563e6b3b6ce5fe7e303a430c78e96f84e8d167ab57",
   "scope": "kz_messages",
   "datasetDescription": "Опубликованные сообщения и уведомления из казахстанских источников; метки составителя корпуса, без независимой проверки всех случаев.",
   "sources": [
